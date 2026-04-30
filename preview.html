@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Design System — Color & Style Reference</title>
+<style>
+  :root {
+    --bg: #0f1117; --card: #1a1d2e; --border: #2d3748;
+    --text: #e2e8f0; --sub: #94a3b8; --accent: #7c6af7;
+    --bull: #22d3ee; --bear: #f43f5e; --warn: #f97316;
+    --green: #4ade80; --yellow: #facc15;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text);
+         font-family: -apple-system, 'Segoe UI', sans-serif;
+         font-size: 15px; line-height: 1.7; padding: 40px 32px;
+         max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 1.9rem; font-weight: 700; color: var(--bull); margin-bottom: 6px; }
+  .meta { color: var(--sub); font-size: 0.85rem; margin-bottom: 48px; }
+  .meta span { margin-right: 20px; }
+  h2 { font-size: 1.2rem; font-weight: 600; color: var(--accent);
+       margin: 52px 0 20px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 0.95rem; font-weight: 600; color: var(--yellow); margin: 24px 0 10px; }
+  p  { color: var(--text); margin-bottom: 12px; }
+
+  /* Swatches */
+  .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .swatch { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .swatch-color { height: 72px; }
+  .swatch-info  { background: var(--card); padding: 10px 14px; }
+  .swatch-name  { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+  .swatch-hex   { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--sub); }
+  .swatch-role  { font-size: 0.8rem; color: var(--sub); margin-top: 2px; }
+
+  /* Mapping table */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 24px; font-size: 0.9rem; }
+  th { background: var(--card); color: var(--sub); font-weight: 600;
+       text-align: left; padding: 8px 14px; border-bottom: 2px solid var(--border); }
+  td { padding: 8px 14px; border-bottom: 1px solid var(--border); color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+  td.label { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 0.9rem; }
+  tr:hover td { background: rgba(124,106,247,0.06); }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+
+  /* Component demos */
+  .alert   { background: var(--card); border-left: 3px solid var(--warn);   padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+  .insight { background: var(--card); border-left: 3px solid var(--accent); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+  .rule    { background: var(--card); border-left: 3px solid var(--green);  padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+  .tag { display: inline-block; padding: 2px 9px; border-radius: 4px; font-size: 0.82rem; font-weight: 600; margin: 3px 3px; }
+  .tag-green  { background: rgba(74,222,128,0.15);  color: var(--green); }
+  .tag-red    { background: rgba(244,63,94,0.15);   color: var(--bear); }
+  .tag-blue   { background: rgba(34,211,238,0.15);  color: var(--bull); }
+  .tag-warn   { background: rgba(249,115,22,0.15);  color: var(--warn); }
+  .tag-purple { background: rgba(124,106,247,0.15); color: var(--accent); }
+  .tag-yellow { background: rgba(250,204,21,0.15);  color: var(--yellow); }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+  .stat-val  { font-size: 1.6rem; font-weight: 700; color: var(--bull); }
+  .stat-lbl  { font-size: 0.82rem; color: var(--sub); margin-top: 4px; }
+
+  code { background: var(--card); padding: 2px 7px; border-radius: 4px;
+         font-family: 'JetBrains Mono', monospace; font-size: 0.85em; color: var(--yellow); }
+  pre  { background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+         padding: 18px; overflow-x: auto; font-family: 'JetBrains Mono', monospace;
+         font-size: 0.84rem; color: var(--text); line-height: 1.6; margin: 12px 0 24px; }
+
+  .font-demo { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 24px 28px; margin: 12px 0; }
+
+  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--border);
+           color: var(--sub); font-size: 0.8rem; text-align: center; }
+
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } .swatch-grid { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<h1>Dark Design System</h1>
+<div class="meta">
+  <span>Color & Style Reference</span>
+  <span>matplotlib · HTML</span>
+  <span>github.com/malvinas17/dark-design-system</span>
+</div>
+
+<!-- ── COLOR PALETTE ── -->
+<h2>Color Palette</h2>
+<p>All tokens are shared between Python (matplotlib constants) and CSS variables. Same hex, two targets.</p>
+
+<h3>Backgrounds & Structure</h3>
+<div class="swatch-grid">
+  <div class="swatch">
+    <div class="swatch-color" style="background:#0f1117;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">FIG_BG / --bg</div>
+      <div class="swatch-hex">#0f1117</div>
+      <div class="swatch-role">Page / figure background</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#1a1d2e;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">AX_BG / --card</div>
+      <div class="swatch-hex">#1a1d2e</div>
+      <div class="swatch-role">Axes / card background</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#2d3748; border: 1px solid #3d4a5e;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">GRID / --border</div>
+      <div class="swatch-hex">#2d3748</div>
+      <div class="swatch-role">Grid lines, borders, spines</div>
+    </div>
+  </div>
+</div>
+
+<h3>Text</h3>
+<div class="swatch-grid">
+  <div class="swatch">
+    <div class="swatch-color" style="background:#e2e8f0;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">TEXT / --text</div>
+      <div class="swatch-hex">#e2e8f0</div>
+      <div class="swatch-role">Titles, bar labels, body text</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#94a3b8;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">SUBTEXT / --sub</div>
+      <div class="swatch-hex">#94a3b8</div>
+      <div class="swatch-role">Tick labels, axis labels, captions</div>
+    </div>
+  </div>
+</div>
+
+<h3>Accent Colors</h3>
+<div class="swatch-grid">
+  <div class="swatch">
+    <div class="swatch-color" style="background:#7c6af7;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">C1 / --accent</div>
+      <div class="swatch-hex">#7c6af7</div>
+      <div class="swatch-role">Purple — primary accent, first series, h2</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#22d3ee;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">C2 / --bull</div>
+      <div class="swatch-hex">#22d3ee</div>
+      <div class="swatch-role">Cyan — second series, positive signal, h1</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#f97316;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">C3 / --warn</div>
+      <div class="swatch-hex">#f97316</div>
+      <div class="swatch-role">Orange — warning, alert border, third series</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#4ade80;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">C4 / --green</div>
+      <div class="swatch-hex">#4ade80</div>
+      <div class="swatch-role">Green — growth, rule border, fourth series</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#f43f5e;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">C5 / --bear</div>
+      <div class="swatch-hex">#f43f5e</div>
+      <div class="swatch-role">Red — decline, negative change, fifth series</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#facc15;"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">C6 / --yellow</div>
+      <div class="swatch-hex">#facc15</div>
+      <div class="swatch-role">Yellow — h3 headings, code text, highlight</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PYTHON ↔ CSS MAPPING ── -->
+<h2>Python ↔ CSS Token Mapping</h2>
+<table>
+  <tr><th>Python const</th><th>CSS variable</th><th>Hex</th><th class="label">Usage</th></tr>
+  <tr><td>FIG_BG</td><td>--bg</td><td><span class="dot" style="background:#0f1117;border:1px solid #3d4a5e;"></span>#0f1117</td><td class="label">Figure / page background</td></tr>
+  <tr><td>AX_BG</td><td>--card</td><td><span class="dot" style="background:#1a1d2e;"></span>#1a1d2e</td><td class="label">Axes / card background</td></tr>
+  <tr><td>GRID</td><td>--border</td><td><span class="dot" style="background:#2d3748;"></span>#2d3748</td><td class="label">Grid lines, borders</td></tr>
+  <tr><td>TEXT</td><td>--text</td><td><span class="dot" style="background:#e2e8f0;"></span>#e2e8f0</td><td class="label">Primary text</td></tr>
+  <tr><td>SUBTEXT</td><td>--sub</td><td><span class="dot" style="background:#94a3b8;"></span>#94a3b8</td><td class="label">Secondary / muted text</td></tr>
+  <tr><td>C1</td><td>--accent</td><td><span class="dot" style="background:#7c6af7;"></span>#7c6af7</td><td class="label">Purple — primary accent</td></tr>
+  <tr><td>C2</td><td>--bull</td><td><span class="dot" style="background:#22d3ee;"></span>#22d3ee</td><td class="label">Cyan — positive / bull</td></tr>
+  <tr><td>C3</td><td>--warn</td><td><span class="dot" style="background:#f97316;"></span>#f97316</td><td class="label">Orange — warning</td></tr>
+  <tr><td>C4</td><td>--green</td><td><span class="dot" style="background:#4ade80;"></span>#4ade80</td><td class="label">Green — growth</td></tr>
+  <tr><td>C5</td><td>--bear</td><td><span class="dot" style="background:#f43f5e;"></span>#f43f5e</td><td class="label">Red — negative / bear</td></tr>
+  <tr><td>C6</td><td>--yellow</td><td><span class="dot" style="background:#facc15;"></span>#facc15</td><td class="label">Yellow — highlight</td></tr>
+</table>
+
+<!-- ── HTML COMPONENTS ── -->
+<h2>HTML Components</h2>
+
+<h3>Callout Boxes</h3>
+<div class="insight">
+  <strong>insight</strong> — Purple left border. Use for key findings, conclusions, analysis results.
+</div>
+<div class="alert">
+  <strong>alert</strong> — Orange left border. Use for risks, open questions, things to verify.
+</div>
+<div class="rule">
+  <strong>rule</strong> — Green left border. Use for action rules, operational takeaways, trading rules.
+</div>
+
+<h3>Tags</h3>
+<p>
+  <span class="tag tag-blue">Bullish</span>
+  <span class="tag tag-red">Bearish</span>
+  <span class="tag tag-green">Growth</span>
+  <span class="tag tag-warn">Warning</span>
+  <span class="tag tag-purple">In Progress</span>
+  <span class="tag tag-yellow">Highlight</span>
+</p>
+
+<h3>Stat Cards</h3>
+<div class="grid2">
+  <div class="stat-card">
+    <div class="stat-val">+18.3%</div>
+    <div class="stat-lbl">Week-over-week volume</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-val" style="color:var(--bear);">−4.1%</div>
+    <div class="stat-lbl">Conversion rate vs. last week</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-val" style="color:var(--yellow);">$2.4M</div>
+    <div class="stat-lbl">Total spread revenue</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-val" style="color:var(--green);">41.2%</div>
+    <div class="stat-lbl">FTD conversion rate (Q2)</div>
+  </div>
+</div>
+
+<!-- ── TYPOGRAPHY ── -->
+<h2>Typography Scale</h2>
+<div class="font-demo">
+  <div style="font-size:1.8rem;font-weight:700;color:var(--bull);margin-bottom:8px;">H1 — Report title (1.8rem, bold, --bull)</div>
+  <div style="font-size:1.25rem;font-weight:600;color:var(--accent);margin-bottom:8px;">H2 — Section heading (1.25rem, semibold, --accent)</div>
+  <div style="font-size:1rem;font-weight:600;color:var(--yellow);margin-bottom:8px;">H3 — Sub-heading (1rem, semibold, --yellow)</div>
+  <div style="font-size:0.85rem;color:var(--sub);margin-bottom:8px;">Meta / caption (0.85rem, --sub)</div>
+  <div style="font-size:0.8rem;color:var(--sub);">Footer text (0.8rem, --sub)</div>
+</div>
+
+<h3>Matplotlib Font Sizes</h3>
+<table>
+  <tr><th>Element</th><th>Size (pt)</th><th class="label">Color token</th></tr>
+  <tr><td>Figure title (suptitle)</td><td>18</td><td class="label">TEXT</td></tr>
+  <tr><td>Subtitle line</td><td>11</td><td class="label">SUBTEXT</td></tr>
+  <tr><td>Subplot title</td><td>13</td><td class="label">TEXT (bold)</td></tr>
+  <tr><td>Axis label (xlabel/ylabel)</td><td>10</td><td class="label">SUBTEXT</td></tr>
+  <tr><td>Tick label</td><td>10</td><td class="label">SUBTEXT</td></tr>
+  <tr><td>Bar label</td><td>10</td><td class="label">TEXT</td></tr>
+  <tr><td>Legend</td><td>9</td><td class="label">TEXT (facecolor=AX_BG)</td></tr>
+  <tr><td>Annotation</td><td>9</td><td class="label">TEXT or SUBTEXT</td></tr>
+</table>
+
+<!-- ── RATIONALE ── -->
+<h2>Design Rationale</h2>
+<div class="insight">
+  <strong>#0f1117 not pure black</strong> — Pure black creates harsh contrast. This near-black reduces eye strain for extended reading sessions.
+</div>
+<div class="insight">
+  <strong>#1a1d2e for cards</strong> — A slight blue tint separates panels from the background without a visible border, creating depth without noise.
+</div>
+<div class="insight">
+  <strong>Purple as primary accent</strong> — Neutral enough not to imply positive or negative sentiment. Stands out against both dark background and the warm chart colors (orange, red).
+</div>
+<div class="insight">
+  <strong>Cyan for positive, red for negative</strong> — Convention in trading and finance dashboards. Avoids the green/red colorblindness issue for incidental use.
+</div>
+<div class="rule">
+  <strong>Matplotlib: keep figsize small</strong> — Font pt sizes are absolute and don't scale with figsize. A large canvas makes bars huge and text look tiny. Max width 14, compensate with layout not font inflation.
+</div>
+<div class="alert">
+  <strong>Common matplotlib pitfalls</strong> — (1) Forgetting <code>style_ax()</code> on a subplot → white background. (2) Calling <code>invert_yaxis()</code> twice → sort order reversed. (3) Missing <code>facecolor=AX_BG</code> on legend → white legend box.
+</div>
+
+<!-- ── QUICK START ── -->
+<h2>Quick Start</h2>
+<h3>Install (Claude Code skill)</h3>
+<pre>git clone https://github.com/malvinas17/dark-design-system ~/.claude/skills/dark-design-system</pre>
+
+<h3>Minimal matplotlib chart</h3>
+<pre>FIG_BG='#0f1117'; AX_BG='#1a1d2e'; GRID='#2d3748'
+TEXT='#e2e8f0'; SUBTEXT='#94a3b8'
+C1='#7c6af7'
+
+fig, ax = plt.subplots(figsize=(9, 5))
+fig.patch.set_facecolor(FIG_BG)
+ax.set_facecolor(AX_BG)
+for spine in ax.spines.values(): spine.set_color(GRID)
+ax.tick_params(colors=SUBTEXT, labelsize=10)
+ax.set_title('Chart Title', color=TEXT, fontsize=13, fontweight='bold')
+ax.grid(axis='y', color=GRID, linewidth=0.5, linestyle='--')
+ax.set_axisbelow(True)
+
+bars = ax.bar(x, y, color=C1, alpha=0.85, width=0.6, zorder=3)
+ax.bar_label(bars, fmt='%.1f', color=TEXT, fontsize=10, padding=4)
+plt.savefig('chart.png', dpi=150, bbox_inches='tight', facecolor=FIG_BG)</pre>
+
+<footer>malvinas17 · dark-design-system · github.com/malvinas17/dark-design-system</footer>
+</body>
+</html>
